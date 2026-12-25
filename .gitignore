@@ -1,0 +1,9 @@
+build/
+build-*/
+*.o
+*.a
+*.so
+*.pc
+irontls_ca_bundle_data.hpp
+__pycache__/
+*.pyc
