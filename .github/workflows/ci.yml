@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            g++ meson ninja-build cmake make pkg-config python3 \
+            libcurl4-openssl-dev libssl-dev openssl
+      - name: Build and test with Meson
+        run: |
+          meson setup build -Dtests=true -Dexamples=true
+          ninja -C build
+          meson test -C build --print-errorlogs
+      - name: Build and test with CMake
+        run: |
+          cmake -S . -B build-cmake -DIRONTLS_BUILD_TESTS=ON -DIRONTLS_BUILD_EXAMPLES=ON
+          cmake --build build-cmake
+          ctest --test-dir build-cmake --output-on-failure
+      - name: Build and test with plain Makefile
+        run: |
+          make test example

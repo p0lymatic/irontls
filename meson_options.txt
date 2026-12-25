@@ -1,0 +1,3 @@
+option('tests', type: 'boolean', value: true, description: 'Build and register irontls test suite')
+option('examples', type: 'boolean', value: false, description: 'Build example CLI program')
+option('install_certs', type: 'boolean', value: true, description: 'Install certs/cacert.pem to datadir/irontls/certs')

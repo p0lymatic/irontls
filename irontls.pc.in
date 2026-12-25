@@ -1,0 +1,11 @@
+prefix=@PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: irontls
+Description: Resilient TLS + NTP/HTTP clock verification library for libcurl/OpenSSL
+Version: @VERSION@
+Requires: libcurl openssl
+Libs: -L${libdir} -lirontls -lrt -lpthread
+Cflags: -I${includedir}
